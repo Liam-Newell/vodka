@@ -28,18 +28,20 @@
       "LARP_CACHE_DIR": "{data}/cache",
       "LARP_DLSS_PATH": "{install}/dlss",
       "LARP_STREAMLINE_DIR": "{install}/streamline",
-      "LARP_FSR_PATH": "{install}/fsr"
+      "LARP_FSR_PATH": "{install}/fsr",
+      "LARP_XESS_PATH": "{install}/xess",
+      "LARP_MNK_BINDINGS": "{data}/7952987A/bindings.ini"
     }
   },
   "prepare": {
     "program": ["scripts/recomplauncher-setup.cmd"],
     "label": "Downloading the Direct3D 12 and SDL3 runtimes VODKA needs",
-    "done": ["{install}/D3D12/D3D12Core.dll"],
+    "done": ["{install}/D3D12/D3D12Core.dll", "{install}/SDL3.dll"],
     "options": [
       {
         "id": "nvidia",
         "label": "NVIDIA DLSS and frame generation",
-        "note": "Downloads NVIDIA's DLSS and Streamline runtimes from their publisher. VODKA is built and tested on NVIDIA RTX cards.",
+        "note": "Downloads NVIDIA's DLSS, Ray Reconstruction and Streamline runtimes from their publisher. VODKA is built and tested on NVIDIA RTX cards.",
         "gpu": "nvidia",
         "os": ["windows"],
         "args": ["--nvidia"],
@@ -54,6 +56,13 @@
         "note": "Downloads AMD's FidelityFX runtime from its publisher. It works on any card.",
         "os": ["windows"],
         "args": ["--fsr"]
+      },
+      {
+        "id": "xess",
+        "label": "Intel XeSS upscaling and frame generation",
+        "note": "Downloads Intel's XeSS runtime from its publisher. It works on any card and is best on Intel Arc.",
+        "os": ["windows"],
+        "args": ["--xess"]
       }
     ]
   },
@@ -91,20 +100,20 @@
       "id": "upscaler",
       "label": "Upscaler",
       "group": "Upscaling",
-      "help": "Until you pick one, VODKA uses DLSS where the card has it, otherwise FSR. DLSS needs an NVIDIA RTX card and the DLSS runtime from setup.",
+      "help": "Until you pick one, VODKA uses DLSS where the card has it, otherwise FSR. DLSS needs an NVIDIA RTX card and the DLSS runtime from setup. XeSS needs the XeSS runtime from setup.",
       "choices": [
         { "label": "Off", "set": { "upscaler": "off" } },
         { "label": "DLSS", "set": { "upscaler": "dlss" } },
-        { "label": "FSR", "set": { "upscaler": "fsr" } }
+        { "label": "FSR", "set": { "upscaler": "fsr" } },
+        { "label": "XeSS", "set": { "upscaler": "xess" } }
       ]
     },
     {
       "id": "upscaler_mode",
       "label": "Upscaler mode",
       "group": "Upscaling",
-      "help": "How large the picture is drawn before it is upscaled. Performance is the default. Native is Series X only and needs the most VRAM.",
+      "help": "How large the picture is drawn before it is upscaled. Performance is the default.",
       "choices": [
-        { "label": "Native", "set": { "upscaler_mode": "native" } },
         { "label": "Ultra Quality", "set": { "upscaler_mode": "ultra quality" } },
         { "label": "Quality", "set": { "upscaler_mode": "quality" } },
         { "label": "Balanced", "set": { "upscaler_mode": "balanced" } },
@@ -144,7 +153,8 @@
       "help": "What makes the extra frames. Until you pick one, VODKA uses DLSS where the card has it, otherwise FSR.",
       "choices": [
         { "label": "DLSS", "set": { "frame_generator": "dlss" } },
-        { "label": "FSR", "set": { "frame_generator": "fsr" } }
+        { "label": "FSR", "set": { "frame_generator": "fsr" } },
+        { "label": "XeSS", "set": { "frame_generator": "xess" } }
       ]
     },
     {
@@ -172,7 +182,11 @@
       "defaults": { "texture_detail": "full" }
     }
   ],
-  "saves": ["{data}/7952987A/saves"],
+  "saves": [
+    "{data}/7952987A/saves",
+    "{data}/7952987A/settings.ini",
+    "{data}/7952987A/bindings.ini"
+  ],
   "folders": {
     "saves": [{ "path": "{data}/7952987A/saves" }],
     "logs": [{ "path": "{data}/7952987A" }]

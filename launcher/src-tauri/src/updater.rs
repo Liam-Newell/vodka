@@ -473,7 +473,7 @@ fn allowed_release_entry(raw: &str) -> Option<PathBuf> {
     match (first, second) {
         (
             "vodka.exe" | "larp.exe" | "vodka-launcher.exe" | "LICENSE" | "README.md"
-            | "CHANGELOG.md",
+            | "CHANGELOG.md" | "recomplauncher.json",
             None,
         ) => Some(clean),
         ("scripts" | "licenses" | "shader-replace", Some(_)) => Some(clean),
@@ -763,6 +763,8 @@ mod tests {
             zw.write_all(b"NEW-VODKA-CORE").unwrap();
             zw.start_file("vodka-launcher.exe", opts).unwrap();
             zw.write_all(b"NEW-LAUNCHER").unwrap();
+            zw.start_file("recomplauncher.json", opts).unwrap();
+            zw.write_all(b"NEW-MANIFEST").unwrap();
             zw.start_file("shader-replace/0123456789abcdef.pixel.dxil", opts)
                 .unwrap();
             zw.write_all(b"SHADER").unwrap();
@@ -782,6 +784,10 @@ mod tests {
         assert_eq!(
             fs::read(dir.path().join("shader-replace/0123456789abcdef.pixel.dxil")).unwrap(),
             b"SHADER"
+        );
+        assert_eq!(
+            fs::read(dir.path().join("recomplauncher.json")).unwrap(),
+            b"NEW-MANIFEST"
         );
         // User data untouched!
         assert_eq!(fs::read(&save_file).unwrap(), b"heat_haze=off\n");
